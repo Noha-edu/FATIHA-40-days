@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورد الأربعين يوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl;
+  background: #f5f3ee;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+.app { max-width: 480px; margin: 0 auto; padding: 1rem; }
+
+.header {
+  text-align: center;
+  padding: 2rem 1rem 1.5rem;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e8e4dc;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.header h1 {
+  font-family: 'Amiri', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #1a3a2a;
+  margin-bottom: 4px;
+}
+
+.header p { font-size: 14px; color: #6b7c6b; }
+
+.card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e8e4dc;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a3a2a;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.goal-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.goal-num {
+  font-size: 14px;
+  color: #1D9E75;
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.goal-input-row input {
+  flex: 1;
+  border: 1px solid #d4cfc7;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  background: #faf9f7;
+  color: #1a1a1a;
+  direction: rtl;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.goal-input-row input:focus { border-color: #1D9E75; }
+
+.instructions {
+  background: #e8f7f0;
+  border: 1px solid #9FE1CB;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.instructions p {
+  font-size: 14px;
+  color: #0F6E56;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.instructions ul { list-style: none; padding: 0; }
+
+.instructions li {
+  font-size: 14px;
+  color: #0F6E56;
+  line-height: 2.2;
+}
+
+.start-btn {
+  width: 100%;
+  background: #1D9E75;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.start-btn:hover { background: #0F6E56; }
+.start-btn:active { transform: scale(0.98); }
+
+.goals-display { margin-top: 8px; }
+
+.goal-item {
+  background: #faf9f7;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: 'Amiri', serif;
+  font-size: 17px;
+  color: #1a3a2a;
+  margin-bottom: 6px;
+  border: 1px solid #e8e4dc;
+}
+
+.goal-item span { color: #1D9E75; font-family: 'Tajawal', sans-serif; font-size: 13px; margin-left: 6px; }
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.edit-btn {
+  font-size: 13px;
+  color: #1D9E75;
+  background: none;
+  border: 1px solid #9FE1CB;
+  border-radius: 8px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e8f7f0;
+  color: #0F6E56;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin-top: 1rem;
+}
+
+.day-dot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #d4cfc7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #faf9f7;
+  color: #6b7c6b;
+  transition: all 0.15s;
+}
+
+.day-dot:hover { border-color: #1D9E75; color: #1D9E75; }
+.day-dot.completed { background: #1D9E75; border-color: #1D9E75; color: white; }
+.day-dot.current { background: white; border: 2px solid #1D9E75; color: #1D9E75; font-weight: 700; }
+
+/* ألوان حسب عدد التكرار */
+.day-dot.tier-once  { background: #EDF4FF; border-color: #B5D4F4; color: #185FA5; }
+.day-dot.tier-99    { background: #E1F5EE; border-color: #5DCAA5; color: #0F6E56; }
+.day-dot.tier-212   { background: #FAEEDA; border-color: #FAC775; color: #854F0B; }
+.day-dot.tier-999   { background: #FAECE7; border-color: #F0997B; color: #993C1D; }
+.day-dot.tier-once:hover  { border-color: #378ADD; }
+.day-dot.tier-99:hover    { border-color: #1D9E75; }
+.day-dot.tier-212:hover   { border-color: #BA7517; }
+.day-dot.tier-999:hover   { border-color: #D85A30; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #6b7c6b;
+}
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+.l-once  { background: #EDF4FF; border-color: #B5D4F4; }
+.l-99    { background: #E1F5EE; border-color: #5DCAA5; }
+.l-212   { background: #FAEEDA; border-color: #FAC775; }
+.l-999   { background: #FAECE7; border-color: #F0997B; }
+.l-done  { background: #1D9E75; border-color: #1D9E75; }
+
+.nav-btns {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d4cfc7;
+  border-radius: 10px;
+  background: white;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  color: #1a3a2a;
+  transition: all 0.15s;
+}
+
+.nav-btn:hover { background: #e8f7f0; border-color: #1D9E75; }
+
+.day-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e8e4dc;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  margin-bottom: 1rem;
+}
+
+.day-header {
+  background: #1D9E75;
+  padding: 1rem 1.25rem;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day-header h2 {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.day-header span { font-size: 13px; opacity: 0.85; }
+
+.ward-section {
+  padding: 1.25rem;
+  border-bottom: 1px solid #f0ece4;
+}
+
+.ward-label {
+  font-size: 13px;
+  color: #6b7c6b;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf9f7;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e8e4dc;
+  margin-bottom: 10px;
+}
+
+.counter-label {
+  font-family: 'Amiri', serif;
+  font-size: 19px;
+  color: #1a3a2a;
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.count-num {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1D9E75;
+  min-width: 54px;
+  text-align: center;
+}
+
+.btn-round {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d4cfc7;
+  background: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a3a2a;
+  transition: all 0.1s;
+  line-height: 1;
+}
+
+.btn-round:active { transform: scale(0.92); }
+
+.btn-small {
+  background: transparent;
+  border: 1px solid #d4cfc7;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  color: #6b7c6b;
+  transition: all 0.1s;
+}
+
+.btn-small:hover { border-color: #1D9E75; color: #1D9E75; }
+
+.progress-bar {
+  height: 4px;
+  background: #e8e4dc;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #1D9E75;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.done-note {
+  font-size: 13px;
+  color: #0F6E56;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.duaa-text {
+  font-family: 'Amiri', serif;
+  font-size: 19px;
+  line-height: 2.2;
+  color: #1a3a2a;
+  background: #faf9f7;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e8e4dc;
+  margin-bottom: 12px;
+}
+
+.repeat-badge {
+  display: inline-block;
+  background: #1D9E75;
+  color: white;
+  border-radius: 8px;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.tasbih-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.big-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1D9E75;
+  min-width: 64px;
+}
+
+.tap-btn {
+  background: #1D9E75;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.tap-btn:active { transform: scale(0.96); background: #0F6E56; }
+
+.complete-btn {
+  width: 100%;
+  background: #1D9E75;
+  color: white;
+  border: none;
+  padding: 16px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.complete-btn:hover { background: #0F6E56; }
+.complete-btn:disabled { background: #e8e4dc; color: #6b7c6b; cursor: default; }
+
+.alert-done {
+  background: #e8f7f0;
+  border: 1px solid #9FE1CB;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #0F6E56;
+  margin-bottom: 1rem;
+  display: none;
+  font-weight: 500;
+}
+
+.alert-done.show { display: block; }
+
+.setup-view, .main-view { display: none; }
+.setup-view.active, .main-view.active { display: block; }
+
+.icon { font-size: 18px; }
+
+@media (max-width: 400px) {
+  .days-grid { grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .day-dot { font-size: 10px; }
+  .duaa-text { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1>✦ ورد الأربعين يوم ✦</h1>
+    <p>رحلتك الروحية لتحقيق أهدافك بالذكر والدعاء</p>
+  </div>
+
+  <!-- شاشة الإعداد -->
+  <div id="setup-view" class="setup-view active">
+    <div class="card">
+      <div class="section-title">⭐ اكتب أهدافك الثلاثة</div>
+      <p style="font-size:13px;color:#6b7c6b;margin-bottom:14px;">الحمد لله على تحقيق:</p>
+      <div class="goal-input-row"><span class="goal-num">١</span><input id="g1" type="text" placeholder="الهدف الأول..." /></div>
+      <div class="goal-input-row"><span class="goal-num">٢</span><input id="g2" type="text" placeholder="الهدف الثاني..." /></div>
+      <div class="goal-input-row"><span class="goal-num">٣</span><input id="g3" type="text" placeholder="الهدف الثالث..." /></div>
+    </div>
+
+    <div class="instructions">
+      <p>📋 التعليمات:</p>
+      <ul>
+        <li>✦ اقرأ ورقة أهدافك كل يوم</li>
+        <li>✦ اقرأ سورة الفاتحة ٤٠ مرة في جلسة واحدة</li>
+        <li>✦ اقرأ دعاء اليوم بالعدد المحدد</li>
+        <li>✦ إذا فاتك يوم فابدأ من اليوم الأول</li>
+      </ul>
+    </div>
+
+    <button class="start-btn" onclick="startJourney()">ابدأ رحلتك ✦</button>
+  </div>
+
+  <!-- الشاشة الرئيسية -->
+  <div id="main-view" class="main-view">
+
+    <div class="card">
+      <div class="section-title-row">
+        <div class="section-title" style="margin-bottom:0;">⭐ أهدافي</div>
+        <button class="edit-btn" onclick="editGoals()">تعديل</button>
+      </div>
+      <div id="goals-display" class="goals-display" style="margin-top:12px;"></div>
+      <div id="streak" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">📅 تقدمك</div>
+      <div id="days-grid" class="days-grid"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot l-once"></div> مرة واحدة / قليل</div>
+        <div class="legend-item"><div class="legend-dot l-99"></div> ٩٩ مرة</div>
+        <div class="legend-item"><div class="legend-dot l-212"></div> ٢١٢ — ٣١٣ مرة</div>
+        <div class="legend-item"><div class="legend-dot l-999"></div> ٩٩٩ مرة</div>
+        <div class="legend-item"><div class="legend-dot l-done"></div> مكتمل</div>
+      </div>
+    </div>
+
+    <div id="alert-done" class="alert-done">✦ أحسنت! لقد أتممت ورد هذا اليوم</div>
+
+    <div class="nav-btns">
+      <button class="nav-btn" onclick="changeDay(-1)">&#8250; اليوم السابق</button>
+      <button class="nav-btn" onclick="changeDay(1)">اليوم التالي &#8249;</button>
+    </div>
+
+    <div id="day-card" class="day-card"></div>
+
+  </div>
+</div>
+
+<script>
+const DUAA = [
+  { title: "اليوم الأول", repeat: "١٠ مرات بعد الفاتحة", text: "اللهم إن الحمد لك والصيام لك والركوع لك والسجود لك والطلب منك والتوكل عليك والرزق رزقك والعطاء عطاؤك والجبر جبرك، فاللهم قبولاً لحمدي واللهم قبولاً لصيامي وقيامي وركوعي وسجودي، ورزقاً لا يُعدّ ولا يُحصى من خزائنك، وحفظاً لي ولأحبتي. واللهم لك الحمد واللهم لك الشكر", num: 10 },
+  { title: "اليوم الثاني", repeat: "٩٩ مرة", text: "سبحان من جبر بلا طلب", num: 99 },
+  { title: "اليوم الثالث", repeat: "٩٩ مرة", text: "سبحان من جبر بلا طلب", num: 99 },
+  { title: "اليوم الرابع", repeat: "رددها بخشوع", text: "اللهم إني أشهدك أني قد أفرغتُ قلبي لك فلا يملكه إلا أنت.. اللهم إني أشهدك أني قد أفرغتُ قلبي لك ولا يسكنه سواك", num: 0 },
+  { title: "اليوم الخامس", repeat: "رددها بخشوع", text: "اللهم اجعلني من غنىً إلى غنىً فأنا لا أصلح للفقر ولا الفقر يصلح لي، واجعلني من عزٍّ إلى عزٍّ فأنا لا أصلح للمذلة، واجعلني من جبرٍ إلى جبرٍ فأنا لا أصلح للانكسار، واجعلني من رضىً إلى رضىً فأنت ربي ولك كل الحمد ولك كل الشكر", num: 0 },
+  { title: "اليوم السادس", repeat: "أكثر من ١٠٠ مرة", text: "اللهم أحجبني عن عدو يتربص بي، وأحجبني عن قلب حاقد، وأحجبني عن عين حاسد، وزدني من نعمك، وأظهرني في قومي. اللهم لك الحمد واللهم لك الشكر", num: 100 },
+  { title: "اليوم السابع", repeat: "٩٩ مرة", text: "اللهم في هذا اليوم اجعل لي نوراً بين عبادك واجعلني نوراً لعبادك", num: 99 },
+  { title: "اليوم الثامن", repeat: "٩٩ مرة", text: "سبوح قدوس رب الملائكة ورب الروح", num: 99 },
+  { title: "اليوم التاسع", repeat: "٩٩ مرة", text: "سبحان من مَلَكَ فوهب", num: 99 },
+  { title: "اليوم العاشر", repeat: "٢١٢ مرة", text: "فَاللَّهُ خَيْرٌ حَافِظًا وَهُوَ أَرْحَمُ الرَّاحِمِينَ", num: 212 },
+  { title: "اليوم الحادي عشر", repeat: "٩٩٩ مرة (يمكن تقسيمها على اليوم)", text: "اللهم إننا احتمينا بك ولن يضرنا شيء", num: 999 },
+  { title: "اليوم الثاني عشر", repeat: "٩٩ مرة", text: "اللهم رزقاً بلا عدد وحفظاً ونوراً ومنك المدد", num: 99 },
+  { title: "اليوم الثالث عشر", repeat: "٢١٢ مرة", text: "اللهم فرحاً يُدهشني", num: 212 },
+  { title: "اليوم الرابع عشر", repeat: "٢١ مرة", text: "الحمد لله على عبوديتنا لرب لا ينام وبابه لا يُغلق ورحمته وسعت كل شيء", num: 21 },
+  { title: "اليوم الخامس عشر", repeat: "٩٩ مرة", text: "اللهم أنِرْ دربي واحفظني وأحبتي", num: 99 },
+  { title: "اليوم السادس عشر", repeat: "٩٩ مرة", text: "اللهم احفظ أوطاننا وصُدَّ عنا وباركنا وبارك أحبتنا", num: 99 },
+  { title: "اليوم السابع عشر", repeat: "٩٩ مرة", text: "أشهدتَنا ربوبيتك ونشهدك عبوديتنا، ونحن لك من الشاكرين", num: 99 },
+  { title: "اليوم الثامن عشر", repeat: "٩٩ مرة", text: "ربي هَبْ لي ملكاً يُدهشني", num: 99 },
+  { title: "اليوم التاسع عشر", repeat: "١١١ مرة", text: "اللهم أرِني عجائب رحمتك", num: 111 },
+  { title: "اليوم العشرون", repeat: "٩٩ مرة", text: "سبحان من خضعت له الأسباب طوعاً وكرهاً", num: 99 },
+  { title: "اليوم الواحد والعشرون", repeat: "٩٩ مرة", text: "لا إله إلا أنت سبحانك إني كنت من الظالمين", num: 99 },
+  { title: "اليوم الثاني والعشرون", repeat: "٩٩ مرة", text: "سبحانك اللهم وبحمدك", num: 99 },
+  { title: "اليوم الثالث والعشرون", repeat: "٩٩ مرة", text: "سبحان من سبقت رحمته عدله وسبق قضاؤه لطفه", num: 99 },
+  { title: "اليوم الرابع والعشرون", repeat: "٣١٣ مرة", text: "اللهم حمداً بلا سبب", num: 313 },
+  { title: "اليوم الخامس والعشرون", repeat: "٩٩ مرة", text: "سبحان من غيَّر بالدعاء قدري ورفع بيقيني به منزلتي وقدري", num: 99 },
+  { title: "اليوم السادس والعشرون", repeat: "٩٩ مرة", text: "اللهم أحيِ قلبي بذكرك", num: 99 },
+  { title: "اليوم السابع والعشرون", repeat: "٩٩ مرة", text: "اللهم سجدةً تغسل قلبي", num: 99 },
+  { title: "اليوم الثامن والعشرون", repeat: "٩٩ مرة", text: "اللهم لك الحمد", num: 99 },
+  { title: "اليوم التاسع والعشرون", repeat: "٩٩ مرة", text: "سبحان من امتلأت سماواته باللطف", num: 99 },
+  { title: "اليوم الثلاثون", repeat: "١١٢ مرة", text: "اللهم جبراً يُرمِّم ما مضى، وفرحاً نسجد له شكراً", num: 112 },
+  { title: "اليوم الواحد والثلاثون", repeat: "١٤٩ مرة", text: "اللهم إني وكَّلتك أمري", num: 149 },
+  { title: "اليوم الثاني والثلاثون", repeat: "رددها قدر المستطاع", text: "اللهم اجعل ذكرك شفائي ومحبتك دوائي", num: 0 },
+  { title: "اليوم الثالث والثلاثون", repeat: "١٩٩ مرة", text: "اللهم آنِسْنا بذكرك", num: 199 },
+  { title: "اليوم الرابع والثلاثون", repeat: "٣١٣ مرة", text: "اللهم أمناً وأماناً سلماً وسلاماً", num: 313 },
+  { title: "اليوم الخامس والثلاثون", repeat: "رددها بخشوع", text: "اللهم يا مُلَيِّن الحديد لداوود ويا كاشف الضر والكرب عن أيوب يا مفرج هم يعقوب يا منفِّس هم يوسف، اللهم لِّيِّن لي الحديد واكشف عني الضر وفرِّج همي ونفِّس عن غمي وأخرجني من سجني وأجلسني على عرش مملكتي واحفظني واحفظ أحبتي. وصلِّ اللهم وسلِّم على سيدنا محمد وعلى آل سيدنا محمد", num: 0 },
+  { title: "اليوم السادس والثلاثون", repeat: "رددها بخشوع", text: "سبحان الله والحمد لله ولا إله إلا الله والله أكبر ولا حول ولا قوة إلا بالله العلي العظيم.. اللهم إن العطاء عطاؤك والحول حولك والقوة قوتك والمنح منحك والخزائن ملكك، فاللهم عطاءً لا ينضب من خزائنك، ومنحَ خيرٍ لا منحَ اختبار، ومنعاً عن شر لا منعاً عن خير. فاللهم لك الحمد ولك الشكر. وصلِّ الله على سيدنا محمد وعلى آل سيدنا محمد", num: 0 },
+  { title: "اليوم السابع والثلاثون", repeat: "أكثر من ١٠٠ مرة", text: "مالك الملك", num: 100 },
+  { title: "اليوم الثامن والثلاثون", repeat: "رددها بخشوع", text: "سبحان الله ولا إله إلا الله والله أكبر ولا حول ولا قوة إلا بالله العلي العظيم، اللهم إني أشهدك أنك نجاتي من كل كرب ورجائي في كل شدة وتيسيري في كل محنة، فيا رب لا تشغلني عمن سواك ولا تحوجني لغيرك ولا تعلق قلبي إلا بك ولا تجعل رزقي إلا من خزائنك. فاللهم لك الحمد واللهم لك الشكر على ما رزقتني وما ستُرزقني ولك الحمد في كل الأحوال. واللهم صلِّ وسلِّم على سيدنا محمد وعلى آل سيدنا محمد", num: 0 },
+  { title: "اليوم التاسع والثلاثون", repeat: "٩٩ مرة", text: "سبحان من أعطى فأدهش", num: 99 },
+  { title: "اليوم الأربعون", repeat: "أكثر من ١٠٠ أو ٢٠٠ مرة", text: "الحمد لله", num: 100 }
+];
+
+let state = {
+  goals: ['','',''],
+  currentDay: 1,
+  completedDays: [],
+  fatihaCount: 0,
+  duaaCount: 0,
+  fatihaComplete: false
+};
+
+function load() {
+  try { const s = localStorage.getItem('wird40'); if(s) state = {...state, ...JSON.parse(s)}; } catch(e){}
+}
+
+function save() {
+  try { localStorage.setItem('wird40', JSON.stringify(state)); } catch(e){}
+}
+
+function startJourney() {
+  const g1 = document.getElementById('g1').value.trim();
+  const g2 = document.getElementById('g2').value.trim();
+  const g3 = document.getElementById('g3').value.trim();
+  if (!g1 || !g2 || !g3) { alert('الرجاء كتابة الأهداف الثلاثة أولاً'); return; }
+  state.goals = [g1,g2,g3];
+  state.currentDay = 1;
+  state.completedDays = [];
+  state.fatihaCount = 0;
+  state.duaaCount = 0;
+  state.fatihaComplete = false;
+  save();
+  showMain();
+}
+
+function editGoals() {
+  document.getElementById('g1').value = state.goals[0];
+  document.getElementById('g2').value = state.goals[1];
+  document.getElementById('g3').value = state.goals[2];
+  document.getElementById('setup-view').classList.add('active');
+  document.getElementById('main-view').classList.remove('active');
+}
+
+function showMain() {
+  document.getElementById('setup-view').classList.remove('active');
+  document.getElementById('main-view').classList.add('active');
+  renderGoals();
+  renderGrid();
+  renderCard();
+}
+
+function renderGoals() {
+  document.getElementById('goals-display').innerHTML = state.goals.map((g,i)=>
+    `<div class="goal-item"><span>${['١','٢','٣'][i]}.</span> ${g}</div>`
+  ).join('');
+  document.getElementById('streak').innerHTML =
+    `<span class="streak">🌿 ${state.completedDays.length} / ٤٠ يوم مكتمل</span>`;
+}
+
+// تحديد فئة اللون حسب عدد التكرار
+function getTier(num) {
+  if (num >= 999) return 'tier-999';
+  if (num >= 200) return 'tier-212';
+  if (num >= 99)  return 'tier-99';
+  return 'tier-once';
+}
+
+function renderGrid() {
+  const grid = document.getElementById('days-grid');
+  grid.innerHTML = '';
+  for (let i=1;i<=40;i++) {
+    const d = document.createElement('div');
+    d.className = 'day-dot';
+    d.textContent = i;
+    if (state.completedDays.includes(i)) d.classList.add('completed');
+    else if (i === state.currentDay) d.classList.add('current');
+    else d.classList.add(getTier(DUAA[i-1].num));
+    d.onclick = () => { state.currentDay=i; state.fatihaCount=0; state.duaaCount=0; state.fatihaComplete=false; save(); renderGrid(); renderCard(); };
+    grid.appendChild(d);
+  }
+}
+
+function renderCard() {
+  const d = DUAA[state.currentDay-1];
+  const done = state.completedDays.includes(state.currentDay);
+  document.getElementById('alert-done').classList.toggle('show', done);
+
+  const fp = Math.min(state.fatihaCount, 40);
+  const fpPct = Math.round((fp/40)*100);
+  const target = d.num > 0 ? d.num : null;
+  const dp = state.duaaCount;
+  const dpPct = target ? Math.min(Math.round((dp/target)*100), 100) : 0;
+
+  document.getElementById('day-card').innerHTML = `
+    <div class="day-header">
+      <h2>${d.title}</h2>
+      <span>${state.currentDay} / ٤٠</span>
+    </div>
+
+    <div class="ward-section" style="background:#f0faf6;">
+      <div style="font-size:14px;color:#0F6E56;line-height:1.9;">
+        📖 <strong>قبل البدء:</strong> اقرئي أهدافك الثلاثة من الورقة البيضاء
+      </div>
+    </div>
+
+    <div class="ward-section">
+      <div class="ward-label">أولاً: سورة الفاتحة — ٤٠ مرة في جلسة واحدة</div>
+      <div class="counter-row">
+        <span class="counter-label">الفاتحة الكريمة</span>
+        <div class="counter-controls">
+          <button class="btn-small" onclick="resetFatiha()">إعادة</button>
+          <span class="count-num">${fp} / ٤٠</span>
+          <button class="btn-round" onclick="tapFatiha()">${state.fatihaComplete ? '✓' : '+'}</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${fpPct}%"></div></div>
+      ${state.fatihaComplete ? '<p class="done-note">✦ أتممتِ قراءة الفاتحة ٤٠ مرة بتوفيق الله</p>' : ''}
+    </div>
+
+    <div class="ward-section">
+      <div class="ward-label">ثانياً: دعاء اليوم</div>
+      ${state.currentDay === 6 ? `<div style="background:#FFF8E6;border:1px solid #FAC775;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px;color:#854F0B;line-height:1.9;">
+        📝 <strong>تذكير اليوم السادس:</strong><br>
+        اكتبي دعاء هذا اليوم في ورقة بيضاء غير مسطرة واحتفظي بها.
+      </div>` : ''}
+      <div class="duaa-text">${d.text}</div>
+      <div class="repeat-badge">${d.repeat}</div>
+      <div class="tasbih-row">
+        <span class="big-num">${dp}${target ? ' / '+target : ''}</span>
+        <button class="tap-btn" onclick="tapDuaa()">تسبيح +١</button>
+        <button class="btn-small" onclick="resetDuaa()">إعادة</button>
+      </div>
+      ${target ? `<div class="progress-bar" style="margin-top:12px;"><div class="progress-fill" style="width:${dpPct}%"></div></div>` : ''}
+    </div>
+
+    <button class="complete-btn" ${done?'disabled':''} onclick="completeDay()">
+      ${done ? '✦ تم إنهاء هذا اليوم' : 'أنهيتُ ورد اليوم ✦'}
+    </button>
+  `;
+}
+
+function tapFatiha() {
+  if (state.fatihaComplete) return;
+  state.fatihaCount++;
+  if (state.fatihaCount >= 40) { state.fatihaCount = 40; state.fatihaComplete = true; }
+  save(); renderCard();
+}
+
+function resetFatiha() { state.fatihaCount=0; state.fatihaComplete=false; save(); renderCard(); }
+
+function tapDuaa() { state.duaaCount++; save(); renderCard(); }
+
+function resetDuaa() { state.duaaCount=0; save(); renderCard(); }
+
+function completeDay() {
+  if (!state.completedDays.includes(state.currentDay)) state.completedDays.push(state.currentDay);
+  if (state.currentDay < 40) state.currentDay++;
+  state.fatihaCount=0; state.duaaCount=0; state.fatihaComplete=false;
+  save(); renderGoals(); renderGrid(); renderCard();
+}
+
+function changeDay(dir) {
+  const n = state.currentDay + dir;
+  if (n<1||n>40) return;
+  state.currentDay=n; state.fatihaCount=0; state.duaaCount=0; state.fatihaComplete=false;
+  save(); renderGrid(); renderCard();
+}
+
+load();
+if (state.goals[0]) showMain();
+</script>
+</body>
+</html>
